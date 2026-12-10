@@ -1,0 +1,48 @@
+{
+  "hooks": {
+    "enabled": true,
+    "events": {
+      "UserPromptSubmit": [
+        {
+          "hooks": [
+            {
+              "type": "process",
+              "command": "powershell",
+              "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${ZCODE_PROJECT_DIR}/.agent/spec-gate-hook.ps1",
+                "-Event",
+                "UserPromptSubmit"
+              ],
+              "timeoutMs": 180000
+            }
+          ]
+        }
+      ],
+      "PreToolUse": [
+        {
+          "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell",
+          "hooks": [
+            {
+              "type": "process",
+              "command": "powershell",
+              "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${ZCODE_PROJECT_DIR}/.agent/spec-gate-hook.ps1",
+                "-Event",
+                "PreToolUse"
+              ],
+              "timeoutMs": 180000
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

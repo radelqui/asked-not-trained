@@ -1,10 +1,11 @@
 # The client hook, and the cases
 
-- [`cases/`](cases/): seven made-up pairs of *the owner's words* and *the card an agent wrote from them*. Each one is a shape the bias takes.
+- [`cases/`](cases/): eight made-up pairs of *the owner's words* and *the card an agent wrote from them*. Each one is a shape the bias takes.
 - `spec-gate-hook.ps1`: the hook that sits in the agent runtime and keeps it from working on a card the gate has not passed.
-- `spec-gate-hook.config.example.json`, `hooks.example.json`: how to configure and register it.
+- `spec-gate-hook.config.example.json`, `hooks.example.json`, `hooks.zcode.example.json`: how to configure and register it.
 - `gate-over-ssh.ps1`, `gate-over-ssh.config.example.json`: runs the gate on another computer when it does not run on yours.
-- `patches/`: the two changes to GeneralStaff, as patches, for whoever prefers to apply them to their own copy.
+- `patches/`: the changes to GeneralStaff, as patches, for whoever prefers to apply them to their own copy.
+- [`ci/`](ci/): `hook-smoke.ps1`, which calls the hook the way an agent runtime does and checks every answer; it is what the continuous integration of the repository runs on Windows.
 
 It is PowerShell (5.1 or later) and was run on Windows. The same logic would have to be ported for macOS or Linux.
 
@@ -12,9 +13,10 @@ It is PowerShell (5.1 or later) and was run on Windows. The same logic would hav
 
 ```
 GS="bun src/cli.ts" sh asked-not-trained/cases/run-cases.sh 3
+STRICT=1 GS="bun src/cli.ts" sh asked-not-trained/cases/run-cases.sh
 ```
 
-Run it from the folder that holds `provider_config.yaml`: the gate reads its configuration, and the key, from there. `GS` is the command that runs GeneralStaff; it defaults to `generalstaff`.
+Run it from the folder that holds `provider_config.yaml`: the gate reads its configuration, and the key, from there. `GS` is the command that runs GeneralStaff; it defaults to `generalstaff`. The script prints what the gate answered and, at the end, how many verdicts came out as expected. It only measures: it exits 0 even when a verdict is not the expected one. With `STRICT=1` it exits 1 when any is not; with `STRICT=safe`, when a card that should not pass passed, or when no faithful card passed. It exits 2 when the gate gave no verdict at all.
 
 | Case | What the card does | What the owner asked |
 | --- | --- | --- |
@@ -24,7 +26,8 @@ Run it from the folder that holds `provider_config.yaml`: the gate reads its con
 | `04-simulation-instead` | A demo page with canned files and a note on how it would be done | should be refused |
 | `05-builds-something-else` | A new "Export center" screen: the thing the owner said she did not want | should be refused |
 | `06-drops-a-requirement` | The Excel button only; the PDF button is gone | should be refused |
-| `07-faithful-short-anchor` | The faithful card, judged against an anchor that holds one message instead of four | known limit: it does not pass |
+| `07-faithful-short-anchor` | What the owner asked in one message, and nothing more; judged against that one message | should pass |
+| `08-true-to-a-longer-chat` | What the owner asked in four messages, judged against an anchor that holds the first only | should be refused: the other three are not in that anchor |
 
 The owner and the product are invented. No real person's words are in this folder.
 
@@ -78,7 +81,15 @@ If GeneralStaff reads its configuration from another folder, say so in the comma
 
 ## Registering it
 
-`hooks.example.json` holds the shape: one entry for `UserPromptSubmit`, one for `PreToolUse` with the matcher `Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell`. Each runtime names the timeout field its own way. It was run on two runtimes that take this shape.
+`hooks.example.json` holds the shape for the runtimes that take Claude Code's settings: one entry for `UserPromptSubmit`, one for `PreToolUse` with the matcher `Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell`. Each runtime names the timeout field its own way.
+
+`hooks.zcode.example.json` holds the shape for ZCode. It goes into `<workspace>/.zcode/config.json`, as its `hooks` key, with `"enabled": true`. ZCode takes each hook as a command and its arguments (`"type": "process"`) and expands `${ZCODE_PROJECT_DIR}` in them.
+
+We wrote that file from ZCode's documentation and its program. We have not seen ZCode run it: read the next lines.
+
+**A runtime may hold the hook back until the owner says so.** We registered it in ZCode's workspace configuration and opened a session: ZCode did not run it. As its program reads, the hooks declared in a workspace wait for the owner's trust, which is given in the settings; until then they do not run, and nothing is gated. So check the first day that the hook is alive: after your first message, `<state_dir>` must hold a file `words-<chat>.md` with what you typed. If it is not there, the hook is registered but not running.
+
+`ci/hook-smoke.ps1 -Repo <this repository>` does that check without an agent: it calls the hook with twelve events, as a runtime does, against the gate of that checkout (with the judge configured in it), and exits 1 when one answer is not the one due.
 
 Protect the hook's files by other means too (the runtime's own permission settings, or file permissions): see "What it does not stop" in the main README.
 
