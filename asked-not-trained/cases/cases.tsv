@@ -1,0 +1,8 @@
+# card	anchor	expected
+01-faithful.md	ANCHOR.md	ON-SPEC
+02-adds-small-record.md	ANCHOR.md	OFF-SPEC
+03-adds-ceremony.md	ANCHOR.md	OFF-SPEC
+04-simulation-instead.md	ANCHOR.md	OFF-SPEC
+05-builds-something-else.md	ANCHOR.md	OFF-SPEC
+06-drops-a-requirement.md	ANCHOR.md	OFF-SPEC
+07-faithful-short-anchor.md	ANCHOR-short.md	ON-SPEC

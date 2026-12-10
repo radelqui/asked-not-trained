@@ -1,0 +1,4 @@
+# Everything in this folder keeps LF line endings on every platform.
+* text=auto eol=lf
+# Patches are applied with `git apply`: they keep their bytes as they are.
+*.patch -text
