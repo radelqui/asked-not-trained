@@ -40,8 +40,16 @@ import type {
 } from "./types";
 
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
-const DEFAULT_TIMEOUT_MS = 60_000;
-const MAX_REPLY_TOKENS = 2000;
+// What the judge gets to answer with. A model that reasons out loud can spend the whole reply before it
+// writes the verdict, and a slow judge can outrun the wait; either way the gate answers "could not check"
+// and nothing is written. Both can be raised from the environment.
+function fromEnv(name: string, fallback: number, minimum: number): number {
+  const raw = process.env[name];
+  const n = Number(raw);
+  return raw && Number.isFinite(n) && n >= minimum ? Math.floor(n) : fallback;
+}
+const DEFAULT_TIMEOUT_MS = fromEnv("GENERALSTAFF_SPEC_GATE_TIMEOUT_MS", 60_000, 1_000);
+const MAX_REPLY_TOKENS = fromEnv("GENERALSTAFF_SPEC_GATE_MAX_TOKENS", 2_000, 256);
 export const DEFAULT_SPEC_ANCHOR = "SPEC.md";
 export const SPEC_CHECKS_FILE = "spec_checks.jsonl";
 /** An owner_quote shorter than this (after whitespace normalisation) cannot
