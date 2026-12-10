@@ -249,4 +249,6 @@ The rest of the root (`AGENTS.md`, `CLAUDE.md`, `DESIGN.md`, `QUICKSTART.md`...)
 
 A fork of [lerugray/generalstaff](https://github.com/lerugray/generalstaff), at version v0.19.1. The license is the same, [AGPL v3](LICENSE). What this fork adds goes under the same license.
 
+Upstream took version 6 of the judge's prompt on 10 December 2026. Version 8 is proposed to it.
+
 The motivation is Carlos De La Torre's: the words in quotation marks above are his.

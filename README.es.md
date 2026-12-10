@@ -249,4 +249,6 @@ El resto de la raíz (`AGENTS.md`, `CLAUDE.md`, `DESIGN.md`, `QUICKSTART.md`…)
 
 Fork de [lerugray/generalstaff](https://github.com/lerugray/generalstaff), en su versión v0.19.1. La licencia es la misma, [AGPL v3](LICENSE). Lo que añade este fork va bajo la misma licencia.
 
+Upstream tomó la versión 6 del prompt del juez el 10 de diciembre de 2026. La versión 8 está propuesta.
+
 La motivación es de Carlos De La Torre: las palabras entre comillas arriba son suyas.
