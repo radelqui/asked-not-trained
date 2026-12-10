@@ -688,7 +688,7 @@ export async function invokeOpenRouterReviewer(
 
   try {
     return await withTimeout(reviewerTimeoutMs(), async (signal) => {
-      const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      const response = await fetch(`${process.env.GENERALSTAFF_REVIEWER_BASE_URL ?? "https://openrouter.ai/api/v1"}/chat/completions`, {
         method: "POST",
         signal,
         headers: {
