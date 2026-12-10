@@ -1,0 +1,9 @@
+{
+  "ssh_config": "C:\\path\\to\\ssh_config",
+  "ssh_host": "gate-host",
+  "ssh_options": "-o ConnectTimeout=12 -o ServerAliveInterval=5 -o ServerAliveCountMax=2 -o BatchMode=yes",
+  "remote_workdir": "/var/tmp/spec-gate",
+  "remote_command": "cd /home/gate/generalstaff && generalstaff spec check --anchor {dir}/anchor.md --card {dir}/card.md --json",
+  "cleanup_after_hours": 48,
+  "timeout_sec": 60
+}

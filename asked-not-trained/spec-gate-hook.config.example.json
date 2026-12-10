@@ -1,0 +1,17 @@
+{
+  "specs_dir": "specs",
+  "spec_dir_pattern": "^\\d{3}-",
+  "state_dir": "spec-gate-state",
+  "spec_file": "spec.md",
+  "quick_task_file": "",
+  "always_allowed_files": ["spec.md"],
+  "owner_words_file": "",
+  "closed_marker": "",
+  "relative_paths_base": "..",
+  "allow_git_add_commit": false,
+  "protected_paths": [],
+  "gate": {
+    "command": "generalstaff spec check --anchor \"{anchor}\" --card \"{card}\" --json",
+    "timeout_sec": 60
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "hooks": [
+    {
+      "UserPromptSubmit": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\path\\to\\asked-not-trained\\spec-gate-hook.ps1\" -Event UserPromptSubmit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "PreToolUse": [
+        {
+          "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\path\\to\\asked-not-trained\\spec-gate-hook.ps1\" -Event PreToolUse",
+              "timeout": 180
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
