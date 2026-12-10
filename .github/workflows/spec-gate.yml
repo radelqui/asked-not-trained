@@ -1,0 +1,65 @@
+name: Spec gate
+
+# Installs this repository the way a stranger would, on the three systems, and runs the gate without a key:
+# it must fail closed. With a judge's key in the secret OPENROUTER_API_KEY it also sends the eight cases
+# through the default path, and on Windows runs the client hook, with the example configuration, against it.
+# Without the secret those two steps are skipped.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [asked-not-trained]
+    paths:
+      - "src/prompts/spec_gate.md"
+      - "src/spec_gate.ts"
+      - "src/spec_cli.ts"
+      - "src/providers/**"
+      - "asked-not-trained/**"
+      - ".github/workflows/spec-gate.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: The gate on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    env:
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+      - name: Install
+        run: bun install
+      - name: Typecheck
+        run: bun x tsc --noEmit
+      - name: The command answers
+        run: bun src/cli.ts --version
+      - name: Without a key, the default path fails closed
+        env:
+          OPENROUTER_API_KEY: ""
+        run: |
+          set +e
+          bun src/cli.ts spec check --anchor asked-not-trained/cases/ANCHOR.md --card asked-not-trained/cases/01-faithful.md --json > without-key.json
+          code=$?
+          set -e
+          cat without-key.json
+          echo "exit code: $code"
+          test "$code" -eq 1
+          grep -q "OPENROUTER_API_KEY not set" without-key.json
+      - name: The eight cases through the default path
+        if: env.OPENROUTER_API_KEY != ''
+        run: STRICT=safe GS="bun src/cli.ts" sh asked-not-trained/cases/run-cases.sh 3
+      - name: The hook, with the example configuration
+        if: runner.os == 'Windows' && env.OPENROUTER_API_KEY != ''
+        shell: pwsh
+        run: ./asked-not-trained/ci/hook-smoke.ps1 -Repo "$env:GITHUB_WORKSPACE"
