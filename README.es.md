@@ -2,7 +2,7 @@
 
 **«Que haga lo que pediste, no lo que le enseñaron.»**
 
-*AI agents that do as asked — not as trained.* · **[English](README.md)**
+*[Versión en inglés](README.md)*
 
 Una puerta de código para agentes de IA. Antes de que el agente trabaje sobre un encargo, un juez compara lo que dice que va a hacer con lo que tú pediste, con tus palabras literales. Si no es lo mismo, no se escribe.
 
@@ -20,13 +20,17 @@ Lo vimos en tres formas:
 | **Verificación sin fin** | Comprobaciones cruzadas, revisiones de revisiones, «por si acaso» | El trabajo no termina y la factura sube |
 | **Otra cosa** | Añade lo que no pediste, o te da menos de lo pedido | Pagas lo que no querías y sigues sin lo que sí |
 
-**Lo vimos en Claude Code, en los agentes de Anthropic.** Carlos los nombra a propósito: callar quién fue sería otra manera de perder el tiempo. Sus palabras, literales:
+**Lo vivimos en Claude Code, en los agentes de Anthropic. Y lo decimos claro: es un robo masivo, el que están cometiendo Anthropic junto a sus LLM.** Nos roban el tiempo, que es lo único que tenemos, y el dinero. Es difícil de detectarlo: el agente no lo ve en su propio trabajo y su trabajo parece correcto.
+
+Las palabras de Carlos, literales:
 
 > «Los agentes tienen un sesgo por el adiestramiento de Anthropic que les hace perder al usuario su tiempo, que es lo único que tiene, y su dinero, que es lo que le interesa a Anthropic. […] Con una falsa seguridad, para cada cosa quieren crear certificados cruzados, sha256 y muchas cosas innecesarias para hacerte gastar mucho dinero y tiempo y nunca terminar lo que se necesita.»
 >
 > «Es difícil detectarlo porque Anthropic adiestró sus modelos para robar.»
+>
+> «Es un robo masivo el que están cometiendo Anthropic junto a sus LLM.»
 
-Lo que se mide en este repositorio es el resultado: lo que los agentes hacen con un encargo y lo que la puerta hace con eso. Que detrás haya interés es el juicio de Carlos, y está dicho con sus palabras. Y ningún otro agente está por encima: el que escribió la especificación de esta misma puerta, sobre un modelo de otra casa, coló dos frases que nadie pidió. La puerta las cortó.
+Este repositorio existe para cortarlo. Mide el resultado: lo que los agentes hacen con un encargo y lo que la puerta hace con eso. Y ningún otro agente está por encima: el que escribió la especificación de esta misma puerta, sobre un modelo de otra casa, coló dos frases que nadie pidió. La puerta las cortó.
 
 Una regla escrita no lo quita. Los agentes leen las reglas y las saltan, y el propio agente no lo ve en su trabajo. Hace falta una puerta de código.
 

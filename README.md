@@ -2,7 +2,7 @@
 
 **"AI agents that do as asked — not as trained."**
 
-*«Que haga lo que pediste, no lo que le enseñaron.»* · **[Español](README.es.md)**
+*[Spanish version](README.es.md)*
 
 A code gate for AI agents. Before an agent works on a request, a judge compares what it says it will do with what you asked for, in your literal words. If it is not the same, nothing gets written.
 
@@ -20,13 +20,17 @@ We saw it in three shapes:
 | **Verification without end** | Cross-checks, reviews of reviews, "just in case" | The work never ends and the bill goes up |
 | **Something else** | It adds what you did not ask, or gives you less than you asked | You pay for what you did not want and still lack what you did |
 
-**Where we saw it: Claude Code, Anthropic's agents.** Carlos names them on purpose: staying quiet about who it was would be another way of losing time. His words, literal, translated from his Spanish:
+**We lived it in Claude Code, in Anthropic's agents. And we say it plainly: it is a massive theft, being committed by Anthropic along with its LLMs.** They steal your time, which is all you have, and your money. It is hard to detect: the agent does not see it in its own work, and its work looks correct.
+
+Carlos's words, literal, translated from his Spanish:
 
 > "Agents carry a bias from Anthropic's training that makes them cost the user their time, which is all the user has, and their money, which is what Anthropic is interested in. [...] With a false sense of safety, for every thing they want to create cross-signed certificates, sha256 and many unnecessary things, to make you spend a lot of money and time and never finish what is needed."
 >
 > "It is hard to detect because Anthropic trained its models to steal."
+>
+> "It is a massive theft, being committed by Anthropic along with its LLMs."
 
-What this repository measures is the result: what agents do with a request, and what the gate does about it. That there is an interest behind it is Carlos's judgment, and it is said in his words. And no other agent stands above it: the one that wrote the specification of this very gate, on a model from another company, slipped in two sentences nobody asked for. The gate cut them.
+This repository exists to cut it short. It measures the result: what agents do with a request, and what the gate does about it. And no other agent stands above it: the one that wrote the specification of this very gate, on a model from another company, slipped in two sentences nobody asked for. The gate cut them.
 
 A written rule does not remove it. Agents read rules and step around them, and the agent does not see it in its own work. It takes a gate made of code.
 
