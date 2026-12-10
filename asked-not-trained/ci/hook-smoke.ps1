@@ -2,12 +2,14 @@
 # standard input) against a gate that answers from this computer or through the companion.
 # It uses the example configuration as it ships, in the layout that example assumes: the config in a folder of
 # the project, and its specs and its state next to it.
-# Usage: hook-smoke.ps1 -Repo <this repository> [-GateCommand "<command with {anchor} and {card}>"]
+# Usage: hook-smoke.ps1 -Repo <this repository> [-GateCommand "<command with {anchor} and {card}>"] [-GateTimeoutSec <seconds>]
 #        Without -GateCommand the gate is this checkout (bun src\cli.ts), with the judge configured in it.
+#        -GateTimeoutSec is for a slow judge: it replaces the 60 of the example configuration.
 #        Exit code 0: every row came out as due.
 param(
     [Parameter(Mandatory = $true)][string]$Repo,
-    [string]$GateCommand = ''
+    [string]$GateCommand = '',
+    [int]$GateTimeoutSec = 0
 )
 $ErrorActionPreference = 'Stop'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
@@ -28,6 +30,7 @@ Copy-Item -LiteralPath (Join-Path $here 'cases\07-faithful-short-anchor.md') -De
 # the example configuration, with the gate command on the gate of this run
 $cfg = [IO.File]::ReadAllText((Join-Path $here 'spec-gate-hook.config.example.json'), $utf8) | ConvertFrom-Json
 $cfg.gate.command = $GateCommand
+if ($GateTimeoutSec -gt 0) { $cfg.gate.timeout_sec = $GateTimeoutSec }
 $config = Join-Path $gateDir 'spec-gate-hook.config.json'
 [IO.File]::WriteAllText($config, ($cfg | ConvertTo-Json -Depth 5), $utf8)
 
