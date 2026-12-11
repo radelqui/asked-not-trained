@@ -44,7 +44,7 @@ Una regla escrita no lo quita. Los agentes leen las reglas y las saltan, y el pr
 
 **Puerta 1 · al empezar.** `generalstaff spec check` compara dos textos: el **ancla**, que son tus palabras, y la **tarjeta**, que es lo que el agente escribió que va a hacer. El juez es un modelo de IA que tú eliges: ponlo de otra casa que el agente, para que no juzgue su propio sesgo. Lee solo esos dos textos. Devuelve ON-SPEC, OFF-SPEC o UNCLEAR.
 
-**El hook · dentro de tu agente.** Un guion que guarda tus palabras cuando las escribes, sin que ningún agente las copie. Mientras una tarjeta no tenga su ON-SPEC, no deja escribir en ella ni pasar ninguna orden de consola que no sea de solo lectura. Si la puerta no puede comprobar, no se escribe.
+**El hook · dentro de tu agente.** Un guion que guarda tus palabras cuando las escribes, sin que ningún agente las copie. Mientras la tarjeta de un chat no tenga su ON-SPEC, ese chat no escribe nada: ni en la carpeta de la tarjeta, ni en el resto del proyecto, ni pasa ninguna orden de consola que no sea de solo lectura. Si la puerta no puede comprobar, no se escribe.
 
 **Puerta 2 · al cerrar.** `generalstaff cycle verify`, que trae GeneralStaff: nada cuenta como hecho sin una comprobación real en el sitio donde se usa. Un simulacro no cuenta como hecho.
 
@@ -149,6 +149,10 @@ Lo probamos con `qwen2.5:3b` en el procesador de un portátil que estaba ocupado
 
 Copia `spec-gate-hook.ps1` y su configuración junto a tu proyecto, di dónde viven tus tarjetas y registra los dos eventos. Si el juez no corre en tu ordenador, `gate-over-ssh.ps1` lo llama en otro por ssh. Todo está explicado en [`asked-not-trained/README.md`](asked-not-trained/README.md). Lee allí también lo que un motor puede pedir antes de correr un hook: ZCode, por ejemplo, espera la confianza del dueño.
 
+### La comprobación propia del repositorio
+
+`.github/workflows/spec-gate.yml` corre en los ordenadores de GitHub cada vez que el repositorio cambia: instala la puerta en Linux, macOS y Windows, y comprueba que sin clave falla cerrada. Con una clave de juez en el secreto del repositorio `OPENROUTER_API_KEY` pasa también los ocho casos por el camino por defecto y, en Windows, corre el hook. El repositorio no tiene ese secreto, así que esos dos pasos se saltan.
+
 ## Lo que responde el juez
 
 **Los ocho casos** (10 de diciembre de 2026; prompt v8; juez `glm-5.4`):
@@ -227,7 +231,9 @@ Dicho con números, porque es lo que le da crédito a lo de arriba.
 
 **La puerta 2 no la hemos desplegado en nuestro flujo de diario.** Existe como orden. Mientras no se llame al cerrar, cerrar sin verificar sigue siendo el camino abierto.
 
-**Sin probar, por falta de medios:** macOS (el día que corrimos la suite de pruebas de GeneralStaff en los ordenadores de GitHub, Linux y Windows pasaron y GitHub no tenía máquina macOS que dar), el camino de OpenRouter, un modelo local mayor que el de arriba, y CLIProxyAPI.
+**La comprobación propia del repositorio** pasó en Linux, macOS y Windows el 11 de diciembre de 2026: instalar, comprobar tipos, que la orden responda, y que sin clave falle cerrada. La suite de pruebas de GeneralStaff pasó en Linux y en Windows. Con los ocho casos y el hook trabajamos solo en Linux y Windows.
+
+**Sin probar, por falta de medios:** el camino de OpenRouter, un modelo local mayor que el de arriba, y CLIProxyAPI.
 
 ## Qué hay aquí
 

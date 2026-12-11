@@ -41,7 +41,7 @@ It registers on two events of the agent runtime.
 
 1. The gate's own files (its state, its config, its script, and `protected_paths`) are never written by the agent.
 2. It finds which spec the write touches: on the real path, with links, 8.3 short names, forward slashes and relative paths followed. A console command that names a spec folder makes that spec the one in progress for the chat, even when the command only reads.
-3. Inside a spec that has no verdict, only the card file and the `always_allowed_files` can be written.
+3. Inside a spec that has no verdict, only the card file and the `always_allowed_files` can be written. A chat whose card has no verdict writes nothing else either, in the project or out of it.
 4. Console commands that only read always pass. Anything else needs the spec's verdict.
 5. No verdict yet: the hook calls the gate with the card and the anchor. Only exit code 0 with verdict `ON-SPEC` passes. `OFF-SPEC`, `UNCLEAR`, a missing anchor, a gate that cannot be reached or that does not answer in time all mean *nothing is written*.
 

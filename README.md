@@ -44,7 +44,7 @@ A written rule does not remove it. Agents read rules and step around them, and t
 
 **Gate 1 · at the start.** `generalstaff spec check` compares two texts: the **anchor**, which is your words, and the **card**, which is what the agent wrote that it is going to do. The judge is an AI model you choose: pick one from a different company than the agent, so that it does not judge its own bias. It reads only those two texts. It answers ON-SPEC, OFF-SPEC or UNCLEAR.
 
-**The hook · inside your agent.** A script that saves your words as you type them, with no agent copying them. Until a card has its ON-SPEC, it lets nothing be written in it and lets through no console command that is not read-only. If the gate cannot check, nothing is written.
+**The hook · inside your agent.** A script that saves your words as you type them, with no agent copying them. Until the card of a chat has its ON-SPEC, that chat writes nothing: not in the card's folder, not elsewhere in the project, and no console command that is not read-only. If the gate cannot check, nothing is written.
 
 **Gate 2 · at the close.** `generalstaff cycle verify`, which GeneralStaff already has: nothing counts as done without a real check in the place where it is used. A rehearsal does not count as done.
 
@@ -149,6 +149,10 @@ We tried it with `qwen2.5:3b` on a laptop processor that was busy with other wor
 
 Copy `spec-gate-hook.ps1` and its configuration next to your project, say where your cards live, and register the two events. If the judge does not run on your computer, `gate-over-ssh.ps1` calls it on another one over ssh. It is all explained in [`asked-not-trained/README.md`](asked-not-trained/README.md). Read there too what a runtime may ask before it runs a hook: ZCode, for one, waits for the owner's trust.
 
+### The repository's own check
+
+`.github/workflows/spec-gate.yml` runs on GitHub's computers each time the repository changes: it installs the gate on Linux, macOS and Windows, and sees that without a key it fails closed. With a judge's key in the repository secret `OPENROUTER_API_KEY` it also sends the eight cases through the default path and, on Windows, runs the hook. The repository has no such secret, so those two steps are skipped there.
+
 ## What the judge answers
 
 **The eight cases** (10 December 2026; prompt v8; judge `glm-5.4`):
@@ -227,7 +231,9 @@ Told with numbers, because that is what gives credit to everything above.
 
 **We have not deployed gate 2 in our daily flow.** It exists as a command. Until it is called at the close, closing without verifying remains the open road.
 
-**Not proven, for lack of the means:** macOS (on the day we ran GeneralStaff's test suite on GitHub's computers, Linux and Windows passed and GitHub had no macOS runner to give), the OpenRouter path, a local model bigger than the one above, and CLIProxyAPI.
+**The repository's own check** passed on Linux, macOS and Windows on 11 December 2026: install, typecheck, the command answers, and without a key it fails closed. GeneralStaff's test suite passed on Linux and on Windows. With the eight cases and the hook we worked on Linux and Windows only.
+
+**Not proven, for lack of the means:** the OpenRouter path, a local model bigger than the one above, and CLIProxyAPI.
 
 ## What is in here
 
