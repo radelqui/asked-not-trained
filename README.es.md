@@ -202,6 +202,8 @@ Toda respuesta que no fue un veredicto volvió como «no se pudo comprobar»: la
 
 **Este hook, contra la puerta en el mismo ordenador, con un juez de verdad.** Desde un clon limpio de este repositorio en GitHub, en un portátil con Windows, con Bun y una clave personal del servicio del juez: doce sucesos, doce respuestas como se debían. Una escritura en una tarjeta que el juez rechazó: denegada, y al agente se le dijo por qué, con la línea que falla. El fichero de la tarjeta, y una orden de consola que solo lee: permitidos. Una orden de consola que escribe: denegada. La misma tarjeta desde otro chat: denegada, sin pagar al juez otra vez. Los ficheros de la propia puerta: denegados. Una tarjeta de la que el dueño no habló nunca: denegada, sin llamar al juez. Una tarjeta fiel: permitida. Y cuando la orden de la puerta no corre, toda escritura en una tarjeta se denega, y al agente se le dice que la puerta no pudo comprobar.
 
+**Este hook, dentro de un agente en marcha.** En ZCode 0.18.4, en el mismo portátil, el 11 de diciembre de 2026, con el hook registrado en el espacio de trabajo y confiado. Tres chats nuevos. En cada uno el hook tomó las palabras del dueño con el primer mensaje: `words-<chat>.md` quedó escrito 1,6 a 1,9 segundos después. Dos chats trabajaban sobre una tarjeta que el juez rechaza. Cada uno listó la carpeta de la tarjeta con una orden de consola que solo lee (permitida) y luego intentó crear un fichero en ella: el hook llamó al juez y denegó la escritura con el motivo, «Requirement 1 adds a new "Export center" screen, which the anchor explicitly forbids». El fichero no se creó, y ZCode no pidió permiso: la puerta llegó antes que su propio aviso. Diecisiete segundos del mensaje al veredicto, contando lo que el agente tarda en leer. El tercer chat trabajaba sobre la tarjeta fiel: ON-SPEC, la escritura permitida, y ZCode pidió después su propio permiso, como en cualquier escritura.
+
 ## Lo que no frena
 
 Dicho con números, porque es lo que le da crédito a lo de arriba.
@@ -218,16 +220,23 @@ Dicho con números, porque es lo que le da crédito a lo de arriba.
 
 **El hook no es una jaula.** Está en el ordenador del agente y en PowerShell, para Windows. Sirve para cortar la deriva y los caminos rectos alrededor de la puerta:
 
-- Sus ficheros (el guion, la configuración, los veredictos guardados) los protege él mismo de la escritura directa; un agente que se proponga saltárselo puede hacerlo de otros modos. Protégelos también con los permisos de tu motor de agentes o con los del sistema.
+- Sus ficheros (el guion, la configuración, los veredictos guardados) los protege él mismo de la escritura directa. El guion que corre la puerta no está entre ellos si no lo pones en `protected_paths`: el nuestro no estaba, y lo vimos el día que registramos el hook en ZCode. Un agente que se proponga saltárselo puede hacerlo de otros modos. Protégelos también con los permisos de tu motor de agentes o con los del sistema.
 - La lista de solo lectura nombra órdenes, no lo que hay detrás del nombre. Un programa que se haga pasar por `ls`, o un repositorio preparado de antemano, la saltan.
 - Una herramienta que escriba por otro medio que un fichero o una orden de consola (un intérprete de código, automatización de navegador) no se ve.
 - No lo hemos probado con subagentes, ni con herramientas del propio producto que escriben por su cuenta, ni con motores sin hooks.
 - Las palabras del dueño se guardan en el ordenador donde se teclearon. Desde otro ordenador, la misma tarjeta no se juzga con las mismas palabras.
 - Cada llamada de herramienta paga un arranque de PowerShell. En nuestro portátil, ocupado en otras cosas, arrancar PowerShell solo tardó de 2 a 5 segundos, y el hook de 3 a 17. No lo hemos medido en una máquina tranquila.
 
-**Un motor puede retener el hook hasta que el dueño lo permita.** Lo registramos en ZCode, en la configuración del espacio de trabajo, y abrimos una sesión: ZCode no lo corrió. Según se lee en su programa, los hooks declarados en un espacio de trabajo esperan la confianza del dueño, que se da en los ajustes; hasta entonces no frena nada. La primera escritura de esa sesión se paró en el propio aviso de permiso de ZCode, no en la puerta. Comprueba el primer día que el hook está vivo: después de tu primer mensaje, su carpeta de estado debe tener un fichero `words-<chat>.md` con lo que escribiste.
+**Un motor puede retener el hook hasta que el dueño lo permita.** ZCode lo hace, y hace bien: un hook es código, y el sí lo tiene que dar el dueño. Lo que aprendimos en ZCode 0.18.4 (ese día el dueño dio su sí por orden escrita, y se lo pulsaron por él en el escritorio):
 
-**No lo hemos visto correr dentro de una sesión viva de un agente.** Lo hemos ejercitado como lo llaman los motores, con el suceso en la entrada estándar, contra puertas de verdad. En uso diario solo corre su predecesor.
+- Hasta que el dueño lo confía, no frena nada. La única señal es un icono pequeño con un punto, en el chat, junto al botón del modo. Abrimos cuatro chats seguidos sin encontrarlo. Abre una nota, «N workspace hook(s) pending review; disabled for this session», con un botón **Review**.
+- **Review** abre los ajustes en Hooks, con un **Trust** para cada hook. Desde entonces el hook corre, en los chats nuevos y en los que ya estaban abiertos: mandamos un segundo mensaje a un chat abierto antes de la confianza, y el hook lo tomó.
+- Lo que se confía es la orden, no el guion que hay detrás. Los ajustes lo dicen: «Trust covers only this command, not the scripts it runs. If a script changes, you won't be asked to trust it again». ZCode puede atar la confianza al contenido de un guion cuando el hook llama a un guion del espacio de trabajo por su ruta relativa, detrás de `sh`, `bash`, `zsh`, `node`, `python`, `python3`, `ruby` o `perl`, o lo corre por sí mismo. Nuestro hook va por PowerShell, que no está en esa lista. Así que en Windows quien cambie `spec-gate-hook.ps1` en el espacio de trabajo cambia lo que corre; que el hook se niegue a escribir su propio guion cierra ese camino y ninguno más. Esto lo hemos leído en el programa de ZCode y en sus ajustes, y no hemos probado el otro camino.
+- El registro de ZCode sigue avisando «Project hooks are pending workspace trust and remain blocked» cuando los hooks ya están confiados y corriendo. Ante la duda, mira la carpeta de estado del hook.
+
+Así que comprueba el primer día que el hook está vivo: después de tu primer mensaje, su carpeta de estado debe tener un fichero `words-<chat>.md` con lo que escribiste. Si no está, el hook está registrado y no está corriendo.
+
+**Dentro de un agente en marcha lo hemos visto en ZCode, en Windows, un día.** Tres chats, los de arriba. En ningún otro motor. En uso diario solo corre su predecesor.
 
 **La puerta 2 no la hemos desplegado en nuestro flujo de diario.** Existe como orden. Mientras no se llame al cerrar, cerrar sin verificar sigue siendo el camino abierto.
 

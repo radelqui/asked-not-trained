@@ -67,7 +67,7 @@ Copy `spec-gate-hook.config.example.json` next to the script as `spec-gate-hook.
 | `read_only_verbs` | in the script | Console commands that only read. |
 | `read_only_git_subcommands` | in the script | git subcommands that only read. |
 | `allow_git_add_commit` | `false` | Lets `git add` and `git commit` through on a spec that has no verdict. They do not write the working tree, but commit runs the repository hooks. |
-| `protected_paths` | none | More files the agent never writes. |
+| `protected_paths` | none | More files the agent never writes. List the command that runs the gate, and its folder: by itself the hook protects its script, its configuration and its state, not the gate. |
 | `gate.command` | required | The command that runs the gate. `{anchor}` and `{card}` are two temporary files with the two texts. It runs through the shell, with the hook's current directory. |
 | `gate.timeout_sec` | `60` | After this the gate counts as unreachable. |
 
@@ -85,9 +85,9 @@ If GeneralStaff reads its configuration from another folder, say so in the comma
 
 `hooks.zcode.example.json` holds the shape for ZCode. It goes into `<workspace>/.zcode/config.json`, as its `hooks` key, with `"enabled": true`. ZCode takes each hook as a command and its arguments (`"type": "process"`) and expands `${ZCODE_PROJECT_DIR}` in them.
 
-We wrote that file from ZCode's documentation and its program. We have not seen ZCode run it: read the next lines.
+We wrote that file from ZCode's documentation and its program, then registered it in ZCode 0.18.4 on Windows and saw it run: read the next lines.
 
-**A runtime may hold the hook back until the owner says so.** We registered it in ZCode's workspace configuration and opened a session: ZCode did not run it. As its program reads, the hooks declared in a workspace wait for the owner's trust, which is given in the settings; until then they do not run, and nothing is gated. So check the first day that the hook is alive: after your first message, `<state_dir>` must hold a file `words-<chat>.md` with what you typed. If it is not there, the hook is registered but not running.
+**A runtime may hold the hook back until the owner says so.** ZCode does: the hooks declared in a workspace do not run until the owner trusts them, in the settings, with one **Trust** for each hook. The only sign of what is pending is a small icon with a dot in the chat, next to the button of the mode; it has a button **Review**. The trust holds for new chats. Until then nothing is gated. So check the first day that the hook is alive: after your first message, `<state_dir>` must hold a file `words-<chat>.md` with what you typed. If it is not there, the hook is registered but not running. What that trust covers, and what it does not, is in "What it does not stop" in the main README.
 
 `ci/hook-smoke.ps1 -Repo <this repository>` does that check without an agent: it calls the hook with twelve events, as a runtime does, against the gate of that checkout (with the judge configured in it), and exits 1 when one answer is not the one due.
 

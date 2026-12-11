@@ -202,6 +202,8 @@ Every answer that was not a verdict came back "could not check": the gate exits 
 
 **This hook, against the gate on the same computer, with a real judge.** From a clean clone of this repository on GitHub, on a Windows laptop, with Bun and a personal key of the judge's service: twelve events, twelve answers as due. A write in a card the judge refused: denied, and the agent was told why, with the line that fails. The card file, and a console command that only reads: allowed. A console command that writes: denied. The same card from another chat: denied, without paying the judge again. The files of the gate itself: denied. A card the owner never spoke about: denied, without calling the judge. A faithful card: allowed. And when the gate's command does not run, every write in a card is denied, and the agent is told that the gate could not check.
 
+**This hook, inside a live agent.** In ZCode 0.18.4, on the same laptop, on 11 December 2026, with the hook registered in the workspace and trusted. Three new chats. In each one the hook took the owner's words with the first message: `words-<chat>.md` was written 1.6 to 1.9 seconds after it. Two chats worked on a card the judge refuses. Each listed the card's folder with a console command that only reads (allowed), then tried to create a file in it: the hook called the judge, and denied the write with the reason, "Requirement 1 adds a new "Export center" screen, which the anchor explicitly forbids". The file was not created, and ZCode never asked for permission: the gate came before its own prompt. Seventeen seconds from the message to the verdict, the agent's reading included. The third chat worked on the faithful card: ON-SPEC, the write allowed, and ZCode then asked its own permission, as it does for any write.
+
 ## What it does not stop
 
 Told with numbers, because that is what gives credit to everything above.
@@ -218,16 +220,23 @@ Told with numbers, because that is what gives credit to everything above.
 
 **The hook is not a cage.** It sits on the agent's computer, in PowerShell, for Windows. It is good for cutting drift and the straight roads around the gate:
 
-- It protects its own files (the script, the configuration, the stored verdicts) from being written directly; an agent set on getting past it can do it in other ways. Protect them too with your agent runtime's permissions or the system's.
+- It protects its own files (the script, the configuration, the stored verdicts) from being written directly. The script that runs the gate is not among them unless you list it in `protected_paths`: we had not listed ours, and found it on the day we registered the hook in ZCode. An agent set on getting past it can do it in other ways. Protect them too with your agent runtime's permissions or the system's.
 - The read-only list names commands, not what stands behind the name. A program passing itself off as `ls`, or a repository prepared beforehand, get around it.
 - A tool that writes by other means than a file or a console command (a code interpreter, browser automation) is not seen.
 - We have not tried it with subagents, with tools of the product itself that write on their own, or with runtimes without hooks.
 - The owner's words are saved on the computer where they were typed. From another computer, the same card is not judged with the same words.
 - Each tool call pays for one start of PowerShell. On our laptop, busy with other work, starting PowerShell alone took 2 to 5 seconds and the hook 3 to 17. We have not measured it on an idle machine.
 
-**A runtime may hold the hook back until the owner says so.** We registered it in ZCode, in the configuration of the workspace, and opened a session: ZCode did not run it. As its program reads, the hooks declared in a workspace wait for the owner's trust, which is given in the settings; until then nothing is gated. The first write of that session stopped at ZCode's own permission prompt, not at the gate. Check the first day that the hook is alive: after your first message, its state folder must hold a file `words-<chat>.md` with what you typed.
+**A runtime may hold the hook back until the owner says so.** ZCode does, and it is right: a hook is code, and the yes has to come from the owner. What we learned in ZCode 0.18.4 (that day the owner gave his yes by written order, and it was pressed for him on the desktop):
 
-**We have not seen it run inside a live agent session.** We have exercised it the way the runtimes call it, with the event on standard input, against real gates. In daily use only its predecessor runs.
+- Until the owner trusts it, nothing is gated. The only sign is a small icon with a dot, in the chat, next to the button of the mode. We opened four chats in a row without finding it. It opens a note, "N workspace hook(s) pending review; disabled for this session", with a button **Review**.
+- **Review** opens the settings on Hooks, with one **Trust** for each hook. From then on the hook runs, in new chats and in those already open: we sent a second message to a chat opened before the trust, and the hook took it.
+- What is trusted is the command, not the script behind it. The settings say it: "Trust covers only this command, not the scripts it runs. If a script changes, you won't be asked to trust it again." ZCode can tie the trust to a script's content when the hook calls a workspace script by a relative path, behind `sh`, `bash`, `zsh`, `node`, `python`, `python3`, `ruby` or `perl`, or runs it by itself. Our hook goes through PowerShell, which is not on that list. So on Windows whoever changes `spec-gate-hook.ps1` in the workspace changes what runs; the hook's refusal to write its own script closes that road and no other. We have read this in ZCode's program and its settings, and not tried the other way.
+- ZCode's log goes on warning "Project hooks are pending workspace trust and remain blocked" after the hooks are trusted and running. When in doubt, look at the hook's state folder.
+
+So check the first day that the hook is alive: after your first message, its state folder must hold a file `words-<chat>.md` with what you typed. If it is not there, the hook is registered and not running.
+
+**In a live agent we have seen it in ZCode, on Windows, on one day.** Three chats, above. Not in any other runtime. In daily use only its predecessor runs.
 
 **We have not deployed gate 2 in our daily flow.** It exists as a command. Until it is called at the close, closing without verifying remains the open road.
 
